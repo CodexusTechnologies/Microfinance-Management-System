@@ -1,8 +1,8 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { useContext } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useContext, useEffect, useState } from 'react';
 import {
   LayoutDashboard, Users, Network, Landmark, FilePlus2, ClipboardList, PiggyBank, AlarmClock, Package, Calculator,
-  MessageSquareWarning, BarChart3, ShieldCheck, Building2, UserCog, ScrollText, Settings, LogOut, MessageSquareText, CalendarDays,
+  MessageSquareWarning, BarChart3, ShieldCheck, Building2, UserCog, ScrollText, Settings, LogOut, MessageSquareText, CalendarDays, Menu, X,
 } from 'lucide-react';
 import { LangContext, LANGS, useT } from '../i18n';
 import { AuthContext } from '../App';
@@ -42,13 +42,19 @@ export default function Layout() {
   const { lang, setLang } = useContext(LangContext);
   const { user, logout } = useContext(AuthContext);
   const nav = useNavigate();
+  const location = useLocation();
+  const [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [location.pathname]);
   const initials = (user?.full_name || '?').split(' ').map((x) => x[0]).slice(0, 2).join('');
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const todayShort = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
-    <div className="shell">
+    <div className={'shell' + (menu ? ' menu-open' : '')}>
+      {menu && <div className="scrim" onClick={() => setMenu(false)} />}
       <aside className="sidebar">
         <div className="brand">
+          <button className="btn ghost close-menu" aria-label="Close menu" onClick={() => setMenu(false)}><X /></button>
           <img src="/codexus_logo_light.png" alt="Codexus Technologies" />
           <div className="product">Microfinance Management System</div>
         </div>
@@ -68,9 +74,12 @@ export default function Layout() {
       <div className="main">
         <header className="topbar no-print">
           <div className="ctx">
-            <CalendarDays size={17} />
-            <span>Business date: <b>{today}</b></span>
-            {user?.branch_name ? <span className="badge b-blue">{user.branch_name} Branch</span> : <span className="badge b-teal">Head Office</span>}
+            <button className="btn ghost menu-btn" aria-label="Open menu" onClick={() => setMenu(true)}><Menu /></button>
+            <img className="topbar-mark" src="/codexus_mark.png" alt="Codexus" />
+            <CalendarDays size={17} className="ctx-icon" />
+            <span className="date-long">Business date: <b>{today}</b></span>
+            <span className="date-short"><b>{todayShort}</b></span>
+            {user?.branch_name ? <span className="badge b-blue branch-badge">{user.branch_name} Branch</span> : <span className="badge b-teal branch-badge">Head Office</span>}
           </div>
           <div className="right">
             <div className="lang-switch">

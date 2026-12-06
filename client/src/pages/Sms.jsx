@@ -10,7 +10,7 @@ export default function Sms() {
     <>
       <PageHead title="SMS outbox" subtitle="Disbursement and payment receipts sent automatically in each client’s own language through your SMS gateway." />
       <div className="card table-card">
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Time</th><th>Client</th><th>Language</th><th>Message</th><th>Status</th></tr></thead>
           <tbody>
             {data.map((n) => (
@@ -23,7 +23,7 @@ export default function Sms() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

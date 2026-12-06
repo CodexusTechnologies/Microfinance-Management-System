@@ -65,7 +65,7 @@ export default function ClientDetail() {
 
       <div className="card table-card mt">
         <div className="toolbar"><b>Loan history</b></div>
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Loan</th><th>Product</th><th className="num">Amount</th><th className="num">Outstanding</th><th>Progress</th><th>Days past due</th><th>Status</th></tr></thead>
           <tbody>
             {c.loans.map((l) => (
@@ -81,7 +81,7 @@ export default function ClientDetail() {
             ))}
             {!c.loans.length && <tr><td colSpan={7} className="empty">No loans yet.</td></tr>}
           </tbody>
-        </table>
+        </table></div>
       </div>
       {edit && <ClientForm initial={c} onClose={() => setEdit(false)} onSaved={() => { setEdit(false); reload(); }} />}
     </>

@@ -53,13 +53,13 @@ export default function Centers() {
         <div className="grid g2 mt">
           <div className="card table-card">
             <div className="toolbar" style={{ justifyContent: 'space-between' }}><b>Groups</b><button className="btn sm" onClick={() => { setF({}); setShow('group'); }}><Plus /> Add group</button></div>
-            <table><thead><tr><th>Group</th><th className="num">Members</th><th>Formed</th></tr></thead>
-              <tbody>{(groups.data || []).map((g) => <tr key={g.id}><td className="strong">{g.name}</td><td className="num">{g.members}</td><td>{date(g.formed_on)}</td></tr>)}</tbody></table>
+            <div className="table-wrap"><table><thead><tr><th>Group</th><th className="num">Members</th><th>Formed</th></tr></thead>
+              <tbody>{(groups.data || []).map((g) => <tr key={g.id}><td className="strong">{g.name}</td><td className="num">{g.members}</td><td>{date(g.formed_on)}</td></tr>)}</tbody></table></div>
           </div>
           <div className="card table-card">
             <div className="toolbar"><b>Members</b></div>
-            <table><thead><tr><th>Name</th><th>Group</th><th>Loans</th></tr></thead>
-              <tbody>{(members.data || []).map((m) => <tr key={m.id}><td>{m.first_name} {m.last_name}<div className="muted small">{m.nic}</div></td><td>{m.group_name}</td><td>{m.active_loans ? <Badge color="blue">Active</Badge> : ''}</td></tr>)}</tbody></table>
+            <div className="table-wrap"><table><thead><tr><th>Name</th><th>Group</th><th>Loans</th></tr></thead>
+              <tbody>{(members.data || []).map((m) => <tr key={m.id}><td>{m.first_name} {m.last_name}<div className="muted small">{m.nic}</div></td><td>{m.group_name}</td><td>{m.active_loans ? <Badge color="blue">Active</Badge> : ''}</td></tr>)}</tbody></table></div>
           </div>
         </div>
       )}

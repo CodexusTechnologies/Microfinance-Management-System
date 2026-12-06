@@ -37,7 +37,7 @@ export default function Complaints() {
         <Stat label="Average resolution" value={`${avg} days`} sub="From receipt to closure" />
       </div>
       <div className="card table-card">
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Reference</th><th>Client</th><th>Category</th><th>Description</th><th>Priority</th><th>Age</th><th>Status</th><th /></tr></thead>
           <tbody>
             {data.map((c) => (
@@ -53,7 +53,7 @@ export default function Complaints() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       {f && (
         <Modal title="Log a complaint" onClose={() => setF(null)} footer={<button className="btn primary" onClick={create}>Save</button>}>

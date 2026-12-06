@@ -189,7 +189,7 @@ The branch network with clients, centers, active loans and staff per branch.
 
 ### 21. Users and roles
 
-Five roles with a clear permission matrix. Staff only see data for their own branch.
+Every staff account with role, branch, last sign in and status, followed by a full permission matrix showing exactly what each of the five roles can do. Staff only see data for their own branch.
 
 <img src="docs/screenshots/21_users_roles.png" alt="Users and roles" width="100%">
 
@@ -207,6 +207,12 @@ Staff switch the whole navigation and key labels to Sinhala or Tamil with one cl
 <img src="docs/screenshots/23_sinhala_interface.png" alt="Sinhala interface" width="49%">
 <img src="docs/screenshots/24_tamil_interface.png" alt="Tamil interface" width="49%">
 </p>
+
+### 24. Works on phones and tablets
+
+The whole system adapts to any screen. On phones the menu slides in from the side, forms stack into one column, and wide tables scroll sideways without hiding any column. Field officers can use it at the center meeting on a tablet or phone.
+
+<img src="docs/screenshots/25_mobile.png" alt="Codexus MMS on a phone" width="100%">
 
 ## Complete feature list
 
@@ -283,7 +289,7 @@ Staff switch the whole navigation and key labels to Sinhala or Tamil with one cl
 * Sinhala, Tamil and English staff interface
 * Trilingual SMS templates with a gateway ready outbox
 * Printable loan accounts, collection sheets and regulatory returns
-* Responsive layout for laptops and tablets
+* Fully responsive layout for desktops, laptops, tablets and phones, tested at nine screen widths
 
 ## Built for Sri Lankan regulation
 

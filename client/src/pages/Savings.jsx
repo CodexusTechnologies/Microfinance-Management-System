@@ -60,10 +60,10 @@ export default function Savings() {
                 </div>
               </div>
               <div style={{ maxHeight: 500, overflowY: 'auto' }}>
-                <table>
+                <div className="table-wrap"><table>
                   <thead><tr><th>Date</th><th>Type</th><th>Reference</th><th className="num">Amount</th><th className="num">Balance</th></tr></thead>
                   <tbody>{acc.data.transactions.map((t) => <tr key={t.id}><td>{date(t.txn_date)}</td><td><Badge>{t.type}</Badge></td><td className="muted">{t.reference}</td><td className="num">{money(t.amount)}</td><td className="num strong">{money(t.balance_after)}</td></tr>)}</tbody>
-                </table>
+                </table></div>
               </div>
             </>
           )}

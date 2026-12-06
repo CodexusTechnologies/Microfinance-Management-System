@@ -50,6 +50,7 @@ export default function Login() {
       </section>
       <section className="panel">
         <form onSubmit={submit}>
+          <img className="login-mobile-logo" src="/codexus_logo_light.png" alt="Codexus Technologies" />
           <div>
             <h2>Sign in</h2>
             <p className="muted">Use your staff account to continue.</p>

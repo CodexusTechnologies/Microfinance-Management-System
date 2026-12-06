@@ -70,10 +70,10 @@ export default function CalculatorPage() {
         <div className="card table-card mt">
           <div className="toolbar"><b>Repayment schedule</b></div>
           <div style={{ maxHeight: 420, overflowY: 'auto' }}>
-            <table>
+            <div className="table-wrap"><table>
               <thead><tr><th>#</th><th>Due date</th><th className="num">Principal</th><th className="num">Interest</th><th className="num">Installment</th><th className="num">Balance</th></tr></thead>
               <tbody>{r.schedule.map((x) => <tr key={x.seq}><td>{x.seq}</td><td>{date(x.due_date)}</td><td className="num">{money(x.principal)}</td><td className="num">{money(x.interest)}</td><td className="num strong">{money(x.total)}</td><td className="num">{money(x.balance)}</td></tr>)}</tbody>
-            </table>
+            </table></div>
           </div>
         </div>
       )}

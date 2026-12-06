@@ -57,7 +57,7 @@ export default function Collections() {
             <span>Total due <b>{money(s.total_due)}</b></span>
           </div>
           {!s.rows.length ? <Empty>No active loans at this center.</Empty> : (
-            <table>
+            <div className="table-wrap"><table>
               <thead><tr><th>Group</th><th>Member</th><th>Loan</th><th className="num">Installment</th><th className="num">Arrears</th><th className="num">Due today</th><th className="num" style={{ width: 150 }}>Collected</th><th>Signature</th></tr></thead>
               <tbody>
                 {s.rows.map((r) => (
@@ -73,7 +73,7 @@ export default function Collections() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       )}

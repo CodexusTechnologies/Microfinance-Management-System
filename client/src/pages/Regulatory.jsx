@@ -56,10 +56,10 @@ export default function Regulatory() {
 
       <div className="card table-card mt">
         <div className="toolbar"><b>Section D: Customer protection and complaints</b></div>
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Category</th><th className="num">Received</th><th className="num">Resolved</th><th className="num">Outstanding</th></tr></thead>
           <tbody>{r.consumerProtection.complaints.map((c) => <tr key={c.category}><td>{c.category.replace(/_/g, ' ').toLowerCase().replace(/^\w/, (x) => x.toUpperCase())}</td><td className="num">{c.n}</td><td className="num">{c.resolved}</td><td className="num">{c.n - c.resolved}</td></tr>)}</tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

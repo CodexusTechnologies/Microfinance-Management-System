@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, UserPlus, BadgeCheck } from 'lucide-react';
 import { api } from '../api';
 import { useApi, PageHead, Badge, Modal, Field, Alert, Loading } from '../components/ui';
-import { money, DISTRICTS } from '../format';
+import { money, date, DISTRICTS } from '../format';
 import { AuthContext } from '../App';
 import { useT } from '../i18n';
 
@@ -38,12 +38,11 @@ export function ClientForm({ initial, onClose, onSaved }) {
         <Field label="National Identity Card number" hint="Old 9 digit with V or X, or new 12 digit">
           <input value={f.nic || ''} onChange={set('nic')} disabled={!!initial} placeholder="e.g. 198756401234" />
         </Field>
-        <div className="field full" style={{ gridColumn: 'span 2' }}>
-          <label>&nbsp;</label>
-          {nic && nic.valid && !nic.existingClient && <Alert type="ok">Valid {nic.format.toLowerCase()} format NIC. Date of birth {nic.dob}, age {nic.age}, {nic.gender === 'F' ? 'female' : 'male'}. These are filled automatically.</Alert>}
+        {nic && <div className="field nic-note">
+          {nic && nic.valid && !nic.existingClient && <Alert type="ok">Valid {nic.format.toLowerCase()} format NIC. Date of birth {date(nic.dob)}, age {nic.age}, {nic.gender === 'F' ? 'female' : 'male'}. These are filled automatically.</Alert>}
           {nic && nic.valid && nic.existingClient && <Alert type="warn">This NIC already belongs to {nic.existingClient.first_name} {nic.existingClient.last_name} ({nic.existingClient.client_no}). Duplicate registration is blocked.</Alert>}
           {nic && !nic.valid && <Alert type="error">{nic.error}</Alert>}
-        </div>
+        </div>}
         <Field label="First name"><input value={f.first_name || ''} onChange={set('first_name')} /></Field>
         <Field label="Last name"><input value={f.last_name || ''} onChange={set('last_name')} /></Field>
         <Field label="Name with initials"><input value={f.name_with_initials || ''} onChange={set('name_with_initials')} /></Field>

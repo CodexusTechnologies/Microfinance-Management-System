@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, Check, Minus } from 'lucide-react';
 import { api } from '../api';
 import { useApi, PageHead, Loading, Modal, Field, Alert, Badge } from '../components/ui';
 import { ROLE, datetime } from '../format';
+
+const MATRIX_ROLES = ['ADMIN', 'MANAGER', 'OFFICER', 'CASHIER', 'AUDITOR'];
 
 const PERMS = [
   ['Register clients and applications', 'MANAGER OFFICER'],
@@ -31,9 +33,8 @@ export default function UsersPage() {
       <PageHead title="Users and roles" subtitle="Role based access with branch level data scoping and segregation of duties.">
         <button className="btn primary" onClick={() => { setErr(''); setF({ role: 'OFFICER', active: 1 }); }}><UserPlus /> New user</button>
       </PageHead>
-      <div className="grid g3">
-        <div className="card table-card span2">
-          <table>
+      <div className="card table-card">
+          <div className="table-wrap"><table>
             <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Branch</th><th>Last sign in</th><th>Status</th><th /></tr></thead>
             <tbody>
               {data.map((u) => (
@@ -48,16 +49,20 @@ export default function UsersPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </div>
-        <div className="card">
-          <h3>Permission matrix</h3>
-          <table>
-            <thead><tr><th>Action</th>{['MANAGER', 'OFFICER', 'CASHIER', 'AUDITOR'].map((r) => <th key={r} className="small">{ROLE[r].split(' ').pop()}</th>)}</tr></thead>
-            <tbody>{PERMS.map(([a, roles]) => <tr key={a}><td className="small">{a}</td>{['MANAGER', 'OFFICER', 'CASHIER', 'AUDITOR'].map((r) => <td key={r}>{roles.includes(r) ? '✓' : ''}</td>)}</tr>)}</tbody>
-          </table>
-          <p className="small muted mt">Administrators hold every permission. The maker of a loan can never approve it, and the approver can never disburse it.</p>
-        </div>
+          </table></div>
+      </div>
+      <div className="card table-card mt">
+        <div className="toolbar"><b>Permission matrix</b></div>
+        <div className="table-wrap"><table className="matrix">
+          <thead><tr><th>Action</th>{MATRIX_ROLES.map((r) => <th key={r} className="center">{ROLE[r]}</th>)}</tr></thead>
+          <tbody>{PERMS.map(([a, roles]) => (
+            <tr key={a}>
+              <td>{a}</td>
+              {MATRIX_ROLES.map((r) => <td key={r} className="center">{r === 'ADMIN' || roles.includes(r) ? <Check size={17} className="yes" aria-label="Allowed" /> : <Minus size={15} className="no" aria-label="Not allowed" />}</td>)}
+            </tr>
+          ))}</tbody>
+        </table></div>
+        <p className="small muted" style={{ padding: '12px 16px', margin: 0 }}>Administrators hold every permission. The maker of a loan can never approve it, and the approver can never disburse it.</p>
       </div>
       {f && (
         <Modal title={f.id ? 'Edit user' : 'New user'} onClose={() => setF(null)} footer={<button className="btn primary" onClick={save}>Save</button>}>

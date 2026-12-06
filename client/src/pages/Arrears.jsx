@@ -22,7 +22,7 @@ export default function Arrears() {
       <Alert type="info">Recovery staff must follow the conduct rules of the Microfinance and Credit Regulatory Authority Act: no harassment or intimidation, no visits at unreasonable hours, and no pressure on group members to pay for others. Every contact should be recorded.</Alert>
       <div className="card table-card mt">
         <div className="toolbar" style={{ justifyContent: 'space-between' }}><b>{data.length} loans in arrears</b><span>Total arrears <b>{money(total)}</b> · Provision required <b>{money(par.data.totalProvision)}</b></span></div>
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Client</th><th>Loan</th><th>Branch and officer</th><th className="num">Outstanding</th><th className="num">Arrears</th><th>Days past due</th><th>Next step</th></tr></thead>
           <tbody>
             {data.map((r) => (
@@ -37,7 +37,7 @@ export default function Arrears() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

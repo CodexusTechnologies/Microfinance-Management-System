@@ -10,7 +10,7 @@ export default function Audit() {
     <>
       <PageHead title="Audit trail" subtitle="Every sign in, change, approval and payment is recorded with user, time and network address. Records cannot be edited." />
       <div className="card table-card">
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Details</th><th>IP</th></tr></thead>
           <tbody>
             {data.map((a) => (
@@ -24,7 +24,7 @@ export default function Audit() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );

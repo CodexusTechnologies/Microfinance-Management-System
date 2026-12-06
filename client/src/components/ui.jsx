@@ -61,7 +61,7 @@ export function Alert({ type = 'info', children }) {
 export function Modal({ title, onClose, children, footer, width }) {
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal" style={width ? { width } : undefined}>
+      <div className="modal" style={width ? { width: `min(${width}px, 100%)` } : undefined}>
         <div className="mh">
           <h2>{title}</h2>
           <button className="btn ghost" onClick={onClose} aria-label="Close"><X /></button>

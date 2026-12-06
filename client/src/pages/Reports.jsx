@@ -20,20 +20,20 @@ export default function Reports() {
       <div className="grid g2">
         <div className="card table-card">
           <div className="toolbar"><b>Portfolio ageing and loan loss provisioning</b></div>
-          <table>
+          <div className="table-wrap"><table>
             <thead><tr><th>Bucket</th><th className="num">Loans</th><th className="num">Principal</th><th className="num">Rate</th><th className="num">Provision</th></tr></thead>
             <tbody>
               {par.data.buckets.map((b) => <tr key={b.bucket}><td>{BUCKET_LABEL[b.bucket]}</td><td className="num">{b.loans}</td><td className="num">{money(b.principal, 0)}</td><td className="num">{b.rate ?? 0}%</td><td className="num strong">{money(b.provision, 0)}</td></tr>)}
               <tr><td className="strong">Total</td><td /><td className="num strong">{money(par.data.buckets.reduce((s, b) => s + b.principal, 0), 0)}</td><td /><td className="num strong">{money(par.data.totalProvision, 0)}</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
         <div className="card table-card">
           <div className="toolbar"><b>Credit officer productivity</b></div>
-          <table>
+          <div className="table-wrap"><table>
             <thead><tr><th>Officer</th><th className="num">Borrowers</th><th className="num">Portfolio</th><th className="num">PAR30</th></tr></thead>
             <tbody>{officers.data.sort((a, b) => b.portfolio - a.portfolio).map((x) => <tr key={x.officer}><td className="strong">{x.officer}</td><td className="num">{x.borrowers}</td><td className="num">{money(x.portfolio, 0)}</td><td className="num"><Badge color={x.par30Pct < 3 ? 'green' : x.par30Pct < 8 ? 'amber' : 'red'}>{pct(x.par30Pct)}</Badge></td></tr>)}</tbody>
-          </table>
+          </table></div>
         </div>
       </div>
 

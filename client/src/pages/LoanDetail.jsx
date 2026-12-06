@@ -51,7 +51,7 @@ export default function LoanDetail() {
 
       {p && (
         <div className="card mt">
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+          <div className="progress-head">
             <b>Repayment progress</b>
             <span className="muted">{p.installmentsPaid} of {p.installmentsTotal} installments · paid {money(p.totalPaid, 0)}{p.nextDue ? ` · next ${money(p.nextDue.amount)} on ${date(p.nextDue.due_date)}` : ''}</span>
           </div>
@@ -68,7 +68,7 @@ export default function LoanDetail() {
       {tab === 'schedule' && (
         <div className="card table-card">
           {!l.installments.length ? <div className="empty">The schedule is generated at disbursement.</div> : (
-            <table>
+            <div className="table-wrap"><table>
               <thead><tr><th>#</th><th>Due date</th><th className="num">Principal</th><th className="num">Interest</th><th className="num">Late fee</th><th className="num">Total due</th><th className="num">Paid</th><th>Status</th></tr></thead>
               <tbody>
                 {l.installments.map((i) => {
@@ -89,14 +89,14 @@ export default function LoanDetail() {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       )}
 
       {tab === 'payments' && (
         <div className="card table-card">
-          <table>
+          <div className="table-wrap"><table>
             <thead><tr><th>Receipt</th><th>Date</th><th>Channel</th><th className="num">Amount</th><th className="num">Principal</th><th className="num">Interest</th><th className="num">Late fee</th><th>Collected by</th></tr></thead>
             <tbody>
               {l.repayments.map((r) => (
@@ -104,7 +104,7 @@ export default function LoanDetail() {
               ))}
               {!l.repayments.length && <tr><td colSpan={8} className="empty">No payments yet.</td></tr>}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 
