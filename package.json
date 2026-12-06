@@ -1,0 +1,17 @@
+{
+  "name": "codexus-mms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Codexus MMS: the Microfinance Management System by Codexus Technologies",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "seed": "npm run seed:reset --prefix server",
+    "start": "npm start --prefix server",
+    "dev:api": "npm run dev --prefix server",
+    "dev:web": "npm run dev --prefix client",
+    "test": "npm test --prefix server"
+  },
+  "author": "Codexus Technologies",
+  "license": "SEE LICENSE IN LICENSE"
+}

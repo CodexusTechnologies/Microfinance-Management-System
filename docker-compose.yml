@@ -1,0 +1,15 @@
+services:
+  mms:
+    build: .
+    container_name: codexus_mms
+    ports:
+      - "4000:4000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - mms_data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  mms_data:
